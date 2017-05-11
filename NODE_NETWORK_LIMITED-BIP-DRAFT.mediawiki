@@ -64,7 +64,7 @@ This proposal is backward compatible.
 
 == Reference implementation ==
 
-* https://github.com
+* https://github.com/bitcoin/bitcoin/pull/10387
 
 
 == References ==
