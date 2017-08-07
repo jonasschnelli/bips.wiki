@@ -19,7 +19,7 @@ Pruned peers can offer the same services as traditional peer except of serving a
 Bitcoin right now only offers the NODE_NETWORK service bit which indicates that a peer can serve
 all historical blocks.
 # Pruned peers can relay blocks, headers, transactions, addresses and can serve a limited number of historical blocks, thus they should have a way how to announce their service(s)
-# Peers no longer in initial block download should consider to switch a low percentage of their outbound connections to pruned peers to allow other peers to bootstrap from non-pruned peers
+# Peers no longer in initial block download should consider connection some of its outbound connections to pruned peers to allow other peers to bootstrap from non-pruned peers
 
 == Specification ==
 
@@ -29,14 +29,14 @@ This BIP proposes two new service bits
 
 {|class="wikitable"
 |-
-| NODE_NETWORK_LIMITED_LOW || If signaled, the peer <i>MUST</i> be capable of serving at least the last 144 blocks (~1 day)
+| NODE_NETWORK_LIMITED_LOW || If signalled, the peer <I>MUST</i> be capable of serving at least the last 288 blocks (~2 day)
 |-
-| NODE_NETWORK_LIMITED_HIGH || If signaled, the peer <i>MUST</i> be capable of serving at least the last 1008 blocks (~7 days)
+| NODE_NETWORK_LIMITED_HIGH || If signalled, the peer <I>MUST</i> be capable of serving at least the last 1152 blocks (~8 days)
 |}
 
-A peer signaling <code>NODE_NETWORK_LIMITED_LOW & NODE_NETWORK_LIMITED_HIGH</code> <i>MUST</i> be capable of serving at least the last 7'056 blocks (~49 days) (<code>NODE_NETWORK_LIMITED_HIGH</code>'s value ^2).
+The required behaviour when signalling both bits (<code>NODE_NETWORK_LIMITED_LOW & NODE_NETWORK_LIMITED_HIGH</code>) is currently undefined, though, conforming to this BIP requires that a peer signalling both bits <I>MUST</I> be capable of serving at least the last 12'960 blocks (~90 days).
 
-A peer signaling one or both of the <code>NODE_NETWORK_LIMITED_*</code> service bits <i>MUST</i> not signal <code>NODE_NETWORK</code>.
+A peer signalling one or both of the <code>NODE_NETWORK_LIMITED_*</code> service bits <i>MUST</i> not signal <code>NODE_NETWORK</code>.
 
 A peer signaling <code>NODE_NETWORK</code> <i>MUST</i> not signal one or both of the <code>NODE_NETWORK_LIMITED_*</code> service bits.
 
@@ -44,7 +44,7 @@ A safety buffer of additional 144 blocks to handle chain reorganizations <i>MUST
 
 === Address relay ===
 
-Full nodes following this BIP <i>MUST</i> relay address/services (<code>addr</code> message) with only one or both of the <code>NODE_NETWORK_LIMITED_*</code> service bits set.
+Full nodes following this BIP <I>SHOULD</I> relay address/services (<code>addr</code> message) from peers they would connect to (including peers signalling <code>NODE_NETWORK_LIMITED_*</code>).
 
 === Network health (optional) ===
 
