@@ -3,6 +3,8 @@
   Layer: Peer Services
   Title: NODE_NETWORK_LIMITED service bits
   Author: Jonas Schnelli <dev@jonasschnelli.ch>
+  Comments-Summary: No comments yet.
+  Comments-URI: https://github.com/bitcoin/bips/wiki/Comments:BIP-XXXX
   Status: Draft
   Type: Standards Track
   Created: 2017-05-11
@@ -50,7 +52,7 @@ Full nodes following this BIP <I>SHOULD</I> relay address/services (<code>addr</
 
 Pruned peers following this BIP may consume more outbound bandwidth.
 
-Light clients (and such) who are not checking the <code>nServiceFlags</code> (service bits) from a relayed <code>addr</code>-message may unwillingly connect to a pruned peer and ask for (filtered) blocks at a depth below their pruned depth.
+Light clients (and such) who are not checking the <code>nServiceFlags</code> (service bits) from a relayed <code>addr</code>-message may unwillingly connect to a pruned peer and ask for (filtered) blocks at a depth below their pruned depth. Light clients should therefore check the service bits (and eventually connect to peers signaling <code>NODE_NETWORK_LIMITED_*</code> peers if they require blocks around the tip)
 
 == Compatibility ==
 
