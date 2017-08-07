@@ -46,12 +46,6 @@ A safety buffer of additional 144 blocks to handle chain reorganizations <I>SHOU
 
 Full nodes following this BIP <I>SHOULD</I> relay address/services (<code>addr</code> message) from peers they would connect to (including peers signalling <code>NODE_NETWORK_LIMITED_*</code>).
 
-=== Network health (optional) ===
-
-Peers following this BIP <i>SHOULD</i> connect a limited amount of their available outbound connections to peers signaling one or both of the <code>NODE_NETWORK_LIMITED_*</code> service bits if they expect to request less blocks than the signaled number.
-
-Full nodes that completed the initial block download <i>SHOULD</i> switch a low percentage of their outbound connections made to peers signaling <code>NODE_NETWORK</code> to peers signaling one or both of the <code>NODE_NETWORK_LIMITED_*</code> service bits (ideally, they should choose <code>NODE_NETWORK_LIMITED_LOW</code>).
-
 === Risks ===
 
 Pruned peers following this BIP may consume more outbound bandwidth.
