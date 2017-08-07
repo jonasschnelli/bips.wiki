@@ -29,7 +29,7 @@ This BIP proposes two new service bits
 
 {|class="wikitable"
 |-
-| NODE_NETWORK_LIMITED_LOW || If signalled, the peer <I>MUST</i> be capable of serving at least the last 288 blocks (~2 day)
+| NODE_NETWORK_LIMITED_LOW || If signalled, the peer <I>MUST</I> be capable of serving at least the last 288 blocks (~2 day / 288 is the current minimum limit for Bitcoin Core).
 |-
 | NODE_NETWORK_LIMITED_HIGH || If signalled, the peer <I>MUST</i> be capable of serving at least the last 1152 blocks (~8 days)
 |}
@@ -40,7 +40,7 @@ A peer signalling one or both of the <code>NODE_NETWORK_LIMITED_*</code> service
 
 A peer signaling <code>NODE_NETWORK</code> <i>MUST</i> not signal one or both of the <code>NODE_NETWORK_LIMITED_*</code> service bits.
 
-A safety buffer of additional 144 blocks to handle chain reorganizations <i>MUST</i> be taken into account when signaling one or both of the <code>NODE_NETWORK_LIMITED_*</code> service bits. Current Bitcoin-Core pruned full nodes guarantees a minimum of 288 blocks, thus allowing to signal <code>NODE_NETWORK_LIMITED_LOW</code> with the current minimum configuration.
+A safety buffer of additional 144 blocks to handle chain reorganizations <I>SHOULD</I> be taken into account when connecting to a peer signalling <code>NODE_NETWORK_LIMITED_*</code> service bits.
 
 === Address relay ===
 
