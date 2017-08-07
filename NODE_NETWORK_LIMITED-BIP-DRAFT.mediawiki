@@ -29,7 +29,7 @@ This BIP proposes two new service bits
 
 {|class="wikitable"
 |-
-| NODE_NETWORK_LIMITED_LOW || If signalled, the peer <I>MUST</I> be capable of serving at least the last 288 blocks (~2 day / 288 is the current minimum limit for Bitcoin Core).
+| NODE_NETWORK_LIMITED_LOW || If signalled, the peer <I>MUST</I> be capable of serving at least the last 288 blocks (~2 day / the current minimum limit for Bitcoin Core).
 |-
 | NODE_NETWORK_LIMITED_HIGH || If signalled, the peer <I>MUST</i> be capable of serving at least the last 1152 blocks (~8 days)
 |}
