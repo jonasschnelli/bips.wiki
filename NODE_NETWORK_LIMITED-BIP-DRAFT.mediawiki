@@ -29,22 +29,22 @@ This BIP proposes two new service bits
 
 {|class="wikitable"
 |-
-| NODE_NETWORK_LIMITED_LOW || If signalled, the peer <I>MUST</I> be capable of serving at least the last 288 blocks (~2 day / the current minimum limit for Bitcoin Core).
+| NODE_NETWORK_LIMITED_LOW || If signaled, the peer <I>MUST</I> be capable of serving at least the last 288 blocks (~2 day / the current minimum limit for Bitcoin Core).
 |-
-| NODE_NETWORK_LIMITED_HIGH || If signalled, the peer <I>MUST</i> be capable of serving at least the last 1152 blocks (~8 days)
+| NODE_NETWORK_LIMITED_HIGH || If signaled, the peer <I>MUST</i> be capable of serving at least the last 1152 blocks (~8 days)
 |}
 
-The required behaviour when signalling both bits (<code>NODE_NETWORK_LIMITED_LOW & NODE_NETWORK_LIMITED_HIGH</code>) is currently undefined, though, conforming to this BIP requires that a peer signalling both bits <I>MUST</I> be capable of serving at least the last 12'960 blocks (~90 days).
+The required behaviour when signaling both bits (<code>NODE_NETWORK_LIMITED_LOW & NODE_NETWORK_LIMITED_HIGH</code>) is currently undefined, though, conforming to this BIP requires that a peer signaling both bits <I>MUST</I> be capable of serving at least the last 12'960 blocks (~90 days).
 
-A peer signalling one or both of the <code>NODE_NETWORK_LIMITED_*</code> service bits <i>MUST</i> not signal <code>NODE_NETWORK</code>.
+A peer signaling one or both of the <code>NODE_NETWORK_LIMITED_*</code> service bits <i>MUST</i> not signal <code>NODE_NETWORK</code>.
 
 A peer signaling <code>NODE_NETWORK</code> <i>MUST</i> not signal one or both of the <code>NODE_NETWORK_LIMITED_*</code> service bits.
 
-A safety buffer of additional 144 blocks to handle chain reorganizations <I>SHOULD</I> be taken into account when connecting to a peer signalling <code>NODE_NETWORK_LIMITED_*</code> service bits.
+A safety buffer of additional 144 blocks to handle chain reorganizations <I>SHOULD</I> be taken into account when connecting to a peer signaling <code>NODE_NETWORK_LIMITED_*</code> service bits.
 
 === Address relay ===
 
-Full nodes following this BIP <I>SHOULD</I> relay address/services (<code>addr</code> message) from peers they would connect to (including peers signalling <code>NODE_NETWORK_LIMITED_*</code>).
+Full nodes following this BIP <I>SHOULD</I> relay address/services (<code>addr</code> message) from peers they would connect to (including peers signaling <code>NODE_NETWORK_LIMITED_*</code>).
 
 === Risks ===
 
